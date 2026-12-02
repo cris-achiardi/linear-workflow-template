@@ -1,0 +1,28 @@
+# CODEOWNERS: who owns which files in this repo.
+#
+# What it does
+#   When a pull request changes a file that matches a line below, GitHub
+#   automatically requests a review from that line's owners.
+#
+# What it does not do
+#   It does not block merging on its own. Merges are only blocked if branch
+#   protection (or a ruleset) on the target branch has "Require review from
+#   Code Owners" turned on.
+#
+# Syntax
+#   <pattern> <owner> [<owner> ...]
+#   - Patterns follow .gitignore rules.
+#   - Owners are @username, @org/team-name, or an email address. Each owner
+#     needs write access to the repo.
+#   - When several lines match a file, the LAST matching line wins.
+#
+# Example (remove the leading "# " to use):
+#   * @your-handle
+#   /docs/ @your-org/docs-team
+#   *.yml @your-handle @another-handle
+#
+# Where to fill it in
+#   Add your owner lines below this comment, in this file
+#   (.github/CODEOWNERS). Leaving it with no owner lines is valid: GitHub then
+#   requests no reviews automatically.
+#   Docs: https://docs.github.com/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners

@@ -1,0 +1,49 @@
+name: Feature request
+description: Propose a bounded improvement to the project, its tooling, workflow, or docs. For building work planned in Linear, use the Build spec form.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired outcome
+      description: What should people or agents be able to do after this?
+    validations:
+      required: true
+  - type: dropdown
+    id: audience
+    attributes:
+      label: Primary audience
+      options:
+        - Agents
+        - Engineers
+        - Designers or non-engineers
+        - Users or downstream teams
+        - Maintainers
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      # Edit these options for your project.
+      options:
+        - Code
+        - Docs
+        - Tooling or CI
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed approach
+      description: Keep this bounded. Link any relevant plan or decision record.
+  - type: checkboxes
+    id: gates
+    attributes:
+      label: Scope check
+      options:
+        - label: I checked for an existing open issue about this.
+        - label: This likely needs updates to docs or tests.
