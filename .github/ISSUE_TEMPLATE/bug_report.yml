@@ -1,0 +1,60 @@
+name: Bug report
+description: Report a reproducible problem in the code, tooling, or docs.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this for reproducible defects. For a new idea or improvement, use the feature request form instead.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is broken or unsafe?
+      placeholder: Describe the visible symptom, failing command, or incorrect behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction
+      description: Provide exact steps, commands, or a minimal example.
+      placeholder: |
+        1. Run ...
+        2. Open ...
+        3. See ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should have happened?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      # Edit these options for your project.
+      options:
+        - Code
+        - Docs
+        - Tooling or CI
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: Validation output
+      description: Paste relevant command output, screenshots, or links to failing checks.
+      render: shell
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: I checked for an existing open issue about this.

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: How we plan work (Linear and GitHub)
+    url: https://github.com/{{REPO}}/blob/main/.linear/issues.md
+    about: Linear issues say what and why; GitHub issues say how and what the PR must show.

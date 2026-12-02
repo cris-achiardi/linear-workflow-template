@@ -1,0 +1,36 @@
+Closes #
+Linear: {{ISSUE_KEY}}-
+
+## Summary
+
+- 
+
+## Scope
+
+- [ ] I read the repo's contributor or agent guide, if it has one.
+- [ ] This PR stays inside the scope of the linked issue.
+
+## Testing
+
+<!-- What you ran and what happened. List your project's commands, e.g. install, lint, test, and confirm CI is green. -->
+
+- [ ] 
+
+## Proof
+
+<!-- Optional: delete if this PR changes nothing anyone can see or try. -->
+
+Show what the GitHub issue's proof plan asked for (see `.linear/issues.md`):
+before / after, every decided state, in context, measured values,
+accessibility, test output.
+
+## Not covered
+
+<!-- What this PR did not check, and why. Link a follow-up issue for each item. Write "Nothing" if that is true. -->
+
+- 
+
+## Docs and release
+
+- [ ] Docs updated where user or agent behaviour changed.
+- [ ] Changelog entry added, if the project keeps one.

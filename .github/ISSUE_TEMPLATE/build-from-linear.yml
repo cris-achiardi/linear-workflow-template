@@ -1,0 +1,60 @@
+name: Build spec (from a Linear issue)
+description: The technical spec and proof plan for a Linear issue. See .linear/issues.md.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The Linear issue says **what** and **why** for the whole team. This issue says **how**, and which proof the PR must show.
+        Rules: [`.linear/issues.md`](https://github.com/{{REPO}}/blob/main/.linear/issues.md).
+  - type: input
+    id: linear
+    attributes:
+      label: Linear issue
+      description: "The {{ISSUE_KEY}} key and link, e.g. {{ISSUE_KEY}}-123: https://linear.app/{{WORKSPACE_SLUG}}/issue/{{ISSUE_KEY}}-123"
+    validations:
+      required: true
+  - type: textarea
+    id: intent
+    attributes:
+      label: Intent
+      description: One sentence. Do not restate the Linear issue; link it.
+    validations:
+      required: true
+  - type: textarea
+    id: decision
+    attributes:
+      label: Decision to match
+      description: Optional. Links to the specific frame, doc section or thread where the decision was made, plus any decision this spec depends on. If a link no longer exists, write the decision in words.
+  - type: textarea
+    id: spec
+    attributes:
+      label: Technical spec
+      description: What changes where (interfaces, data, tests, docs), and the decision each choice comes from. Start from the Linear issue's Agent notes.
+    validations:
+      required: true
+  - type: textarea
+    id: a11y
+    attributes:
+      label: Accessibility facts
+      description: Optional, for work with a user interface. Role and name, what assistive technology is given, focus order, target sizes, reduced-motion behaviour, contrast (with measured values for any accepted gap).
+  - type: checkboxes
+    id: proof
+    attributes:
+      label: Proof the PR must show
+      description: Embedded in the PR body. Tick the ones that apply.
+      options:
+        - label: Before / after (main vs. branch) for a change to existing behaviour or appearance
+        - label: Every decided state (default, empty, loading, error, disabled…)
+        - label: In context, inside a real screen or flow, nothing clipped or broken
+        - label: Measured table, expected vs. actual values
+        - label: Accessibility, contrast, focus, automated report findings fixed or explained
+        - label: Test output, tests or commands run and their result
+  - type: textarea
+    id: not-checkable
+    attributes:
+      label: Not checkable here
+      description: What the PR will not be able to verify (a device, an environment, a tool). Each item becomes its own follow-up issue if the PR cannot check it.
+  - type: textarea
+    id: scope
+    attributes:
+      label: Out of scope
