@@ -52,6 +52,10 @@ against ("we encourage projects to have a clear start and end",
 
 ## Rules for agents
 
+- **Use this repo's Linear server.** Call the `linear-{{WORKSPACE_SLUG}}` tools,
+  not a global Linear connector, which may be logged into another workspace.
+  If the server is not connected, follow [`mcp.md`](mcp.md); never ask for or
+  print an API key.
 - **Read, then write.** Check the issue, its project and milestone before
   starting. Do not create projects, milestones or initiatives on your own:
   propose them to the human you are working for.
@@ -79,3 +83,4 @@ against ("we encourage projects to have a clear start and end",
 | [`README.md`](README.md) | This overview: where work lives, the hierarchy, agent rules |
 | [`initiatives.md`](initiatives.md) | Rules for initiatives, projects, milestones and issues |
 | [`issues.md`](issues.md) | How to write a Linear issue as a PRD, hand it off to a GitHub issue, and prove the work in the PR |
+| [`mcp.md`](mcp.md) | Connecting agents to this workspace through the Linear MCP server, per machine |
