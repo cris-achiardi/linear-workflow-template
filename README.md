@@ -20,6 +20,8 @@ PR is the change and the proof.**
 | [`.linear/README.md`](.linear/README.md) | Where the work lives, the Initiative → Project → Milestone → Issue hierarchy, rules for agents |
 | [`.linear/initiatives.md`](.linear/initiatives.md) | Rules for each Linear level and how to pick one |
 | [`.linear/issues.md`](.linear/issues.md) | How to write a Linear issue as a PRD, hand it off to GitHub, and prove the work in the PR |
+| [`.linear/mcp.md`](.linear/mcp.md) | Setting up the Linear MCP server so agents in this repo always reach this workspace |
+| [`.mcp.json`](.mcp.json) | The project-scoped Linear MCP server; reads the API key from an environment variable |
 | [`.github/ISSUE_TEMPLATE/build-from-linear.yml`](.github/ISSUE_TEMPLATE/build-from-linear.yml) | **Build spec** form: the GitHub issue created from a Linear issue |
 | [`.github/ISSUE_TEMPLATE/bug_report.yml`](.github/ISSUE_TEMPLATE/bug_report.yml) | Bug report form |
 | [`.github/ISSUE_TEMPLATE/feature_request.yml`](.github/ISSUE_TEMPLATE/feature_request.yml) | Feature request form |
@@ -38,6 +40,7 @@ PR is the change and the proof.**
 | `{{ISSUE_KEY}}` | that team's issue prefix | `PLT` |
 | `{{INITIATIVE}}` | the long-running Linear initiative | `Developer Platform` |
 | `{{REPO}}` | GitHub `owner/name` | `acme/platform` |
+| `{{LINEAR_KEY_VAR}}` | environment variable holding a contributor's Linear API key for this workspace; one name per workspace | `LINEAR_API_KEY_ACME` |
 
 The default branch is written as `main`. CODEOWNERS owners are not a
 placeholder; you add them yourself.
@@ -49,7 +52,8 @@ placeholder; you add them yourself.
 Then follow [`ADOPT.md`](ADOPT.md) and replace this README with your own.
 
 **Adding it to an existing repo.** Copy only these into it:
-`.linear/`, `.github/ISSUE_TEMPLATE/`, `.github/PULL_REQUEST_TEMPLATE.md` and
-`.github/CODEOWNERS`. If the repo already has any of them, merge by hand
-rather than overwrite (the PR template and CODEOWNERS especially). Then follow
+`.linear/`, `.github/ISSUE_TEMPLATE/`, `.github/PULL_REQUEST_TEMPLATE.md`,
+`.github/CODEOWNERS` and `.mcp.json`. If the repo already has any of them,
+merge by hand rather than overwrite (the PR template, CODEOWNERS and
+`.mcp.json` especially: add the `linear-…` entry to its `mcpServers`). Then follow
 [`ADOPT.md`](ADOPT.md); do not copy it or this README into the repo.
