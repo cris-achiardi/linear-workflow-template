@@ -50,7 +50,7 @@ body:
     id: validation
     attributes:
       label: Validation output
-      description: Paste relevant command output, screenshots, or links to failing checks.
+      description: Paste relevant command output, screenshots, or links to failing checks. Remove API keys, tokens and Authorization headers first.
       render: shell
   - type: checkboxes
     id: scope

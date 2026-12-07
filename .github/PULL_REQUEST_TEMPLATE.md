@@ -1,5 +1,6 @@
 Closes #
 Linear: {{ISSUE_KEY}}-
+<!-- Or "Linear: none" for GitHub-only work (bug reports, feature requests). Never invent a key. -->
 
 ## Summary
 
@@ -12,7 +13,7 @@ Linear: {{ISSUE_KEY}}-
 
 ## Testing
 
-<!-- What you ran and what happened. List your project's commands, e.g. install, lint, test, and confirm CI is green. -->
+<!-- What you ran and what happened. List your project's commands, e.g. install, lint, test, and confirm CI is green. Remove API keys, tokens and Authorization headers from any output before pasting it. -->
 
 - [ ] 
 

@@ -11,7 +11,8 @@
 #
 # Syntax
 #   <pattern> <owner> [<owner> ...]
-#   - Patterns follow .gitignore rules.
+#   - Patterns follow most .gitignore rules, but not all: "!" negation,
+#     "[ ]" character ranges and "\#" escapes do not work here.
 #   - Owners are @username, @org/team-name, or an email address. Each owner
 #     needs write access to the repo.
 #   - When several lines match a file, the LAST matching line wins.
