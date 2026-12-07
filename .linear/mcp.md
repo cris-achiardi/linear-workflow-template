@@ -91,9 +91,9 @@ connected. Ask the agent to call `whoami` and check the workspace it reports.
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
-| `/mcp` shows `AUTH_HEADER_REJECTED` / HTTP 401 `invalid_token` | The variable is empty in Claude Code's process, so `Bearer ` was sent with no key | Check the shell: `echo $env:{{LINEAR_KEY_VAR}}` (PowerShell) or `printenv {{LINEAR_KEY_VAR}}` (sh) is empty. Restart the launching app per step 3 |
+| `/mcp` shows `AUTH_HEADER_REJECTED` / HTTP 401 `invalid_token` | The variable is empty in Claude Code's process, so `Bearer ` was sent with no key | Check the shell without printing the key: `[bool]$env:{{LINEAR_KEY_VAR}}` (PowerShell) prints `False`, or `test -n "${{LINEAR_KEY_VAR}}" && echo set \|\| echo empty` (sh) prints `empty`. Restart the launching app per step 3 |
 | Same 401, variable is set | Wrong or revoked key | Test it outside Claude (below). Create a new key if it fails |
-| Variable never appears, even after restart | Name typo when it was saved (e.g. an extra `S`) | List variables: `[Environment]::GetEnvironmentVariables('User').Keys` (PowerShell) or `env \| grep LINEAR` (sh). The name must match `.mcp.json` exactly |
+| Variable never appears, even after restart | Name typo when it was saved (e.g. an extra `S`) | List variables: `[Environment]::GetEnvironmentVariables('User').Keys` (PowerShell) or `env \| cut -d= -f1 \| grep LINEAR` (sh, names only). The name must match `.mcp.json` exactly |
 | Connected, but the agent sees another workspace's data | It is calling a global Linear connector, not this repo's server | Use the `linear-{{WORKSPACE_SLUG}}` tools. Optionally disable the global connector in `/mcp` |
 
 Test a key without Claude Code (prints the workspace name only, never the
