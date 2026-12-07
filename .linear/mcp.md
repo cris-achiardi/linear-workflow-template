@@ -19,7 +19,7 @@ This repo avoids that by committing a project-scoped server in
 ```json
 {
   "mcpServers": {
-    "linear-{{WORKSPACE_SLUG}}": {
+    "linear-{{SERVER_SLUG}}": {
       "type": "http",
       "url": "https://mcp.linear.app/mcp",
       "headers": { "Authorization": "Bearer ${{{LINEAR_KEY_VAR}}}" }
@@ -99,10 +99,10 @@ sees the new variable.
 ### 4. Approve and verify
 
 Run `claude` in the repo. Claude Code asks once whether to trust the servers
-in `.mcp.json`; approve `linear-{{WORKSPACE_SLUG}}`. The approval is stored in
+in `.mcp.json`; approve `linear-{{SERVER_SLUG}}`. The approval is stored in
 `.claude/settings.local.json` (`enabledMcpjsonServers`), which must be
 gitignored (the template's `.gitignore` does this). Then run `/mcp`:
-`linear-{{WORKSPACE_SLUG}}` should show as connected. Ask the agent to call
+`linear-{{SERVER_SLUG}}` should show as connected. Ask the agent to call
 `whoami` and check the workspace it reports.
 
 ## Troubleshooting
@@ -112,7 +112,7 @@ gitignored (the template's `.gitignore` does this). Then run `/mcp`:
 | `/mcp` shows `AUTH_HEADER_REJECTED` / HTTP 401 `invalid_token` | The variable is missing or empty in Claude Code's process, so no valid key was sent | Run **Is the key set?** below. If it says `False` / `empty`, redo step 2; if it says `True` / `set` in a new terminal, restart the launching app per step 3 |
 | Same 401, variable is set | Wrong or revoked key | Run **Does the key work?** below. Create a new key if it fails |
 | Variable never appears, even after restart | Name typo when it was saved (e.g. an extra `S`) | Run **Which variables exist?** below. The name must match `.mcp.json` exactly |
-| Connected, but the agent sees another workspace's data | It is calling a global Linear connector, not this repo's server | Use the `linear-{{WORKSPACE_SLUG}}` tools. Optionally disable the global connector in `/mcp` |
+| Connected, but the agent sees another workspace's data | It is calling a global Linear connector, not this repo's server | Use the `linear-{{SERVER_SLUG}}` tools. Optionally disable the global connector in `/mcp` |
 
 None of these commands print the key. Do not swap them for `echo`,
 `printenv`, `env` without `cut`, or `curl -v` / `--trace`: each of those

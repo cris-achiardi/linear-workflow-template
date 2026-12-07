@@ -7,7 +7,7 @@
 > `github.com/{{REPO}}/…` and do not resolve here.
 >
 > The same goes for `.mcp.json`: in this repo Claude Code will offer to enable
-> a server named `linear-{{WORKSPACE_SLUG}}`. Decline it. It has no key here,
+> a server named `linear-{{SERVER_SLUG}}`. Decline it. It has no key here,
 > so it can only fail with a 401.
 
 A Linear contribution model and the GitHub templates that go with it, with no
@@ -41,7 +41,8 @@ PR is the change and the proof.**
 | Placeholder | Meaning | Example |
 | --- | --- | --- |
 | `{{WORKSPACE}}` | Linear workspace name | `Acme` |
-| `{{WORKSPACE_SLUG}}` | workspace slug in Linear URLs (`linear.app/<slug>/…`) | `acme` |
+| `{{SERVER_SLUG}}` | short name for this workspace's MCP server, used as `linear-<slug>`; one per workspace, shared by all its repos | `acme` |
+| `{{WORKSPACE_SLUG}}` | workspace slug as it appears in Linear URLs (`linear.app/<slug>/issue/…`); only used in URLs, may differ from `{{SERVER_SLUG}}` | `acme-corp` |
 | `{{TEAM}}` | Linear team that owns this repo's work | `Platform` |
 | `{{ISSUE_KEY}}` | that team's issue prefix | `PLT` |
 | `{{INITIATIVE}}` | the long-running Linear initiative | `Developer Platform` |

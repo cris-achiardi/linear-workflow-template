@@ -52,7 +52,7 @@ against ("we encourage projects to have a clear start and end",
 
 ## Rules for agents
 
-- **Use this repo's Linear server.** Call the `linear-{{WORKSPACE_SLUG}}` tools,
+- **Use this repo's Linear server.** Call the `linear-{{SERVER_SLUG}}` tools,
   not a global Linear connector, which may be logged into another workspace.
   If the server is not connected, point the human to the setup in
   [`mcp.md`](mcp.md) and stop: those steps are theirs to run. Never ask for,
