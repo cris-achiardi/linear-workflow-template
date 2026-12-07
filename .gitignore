@@ -1,0 +1,3 @@
+# Claude Code's per-machine settings, including which MCP servers this
+# machine approved. Personal; never commit it. See .linear/mcp.md.
+.claude/settings.local.json

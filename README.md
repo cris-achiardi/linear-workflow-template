@@ -5,9 +5,14 @@
 > in. Do not replace them in this repo; replace them in the repo you copy this
 > into. Because of that, links in the issue forms point to
 > `github.com/{{REPO}}/…` and do not resolve here.
+>
+> The same goes for `.mcp.json`: in this repo Claude Code will offer to enable
+> a server named `linear-{{WORKSPACE_SLUG}}`. Decline it. It has no key here,
+> so it can only fail with a 401.
 
 A Linear contribution model and the GitHub templates that go with it, with no
-project-specific content and no automation.
+project-specific content and no automation beyond Linear's own GitHub
+integration.
 
 The model in one line: **a Linear issue is a small PRD (what and why, for the
 whole team) → a GitHub issue is the technical spec and proof plan (how) → the
@@ -28,6 +33,7 @@ PR is the change and the proof.**
 | [`.github/ISSUE_TEMPLATE/config.yml`](.github/ISSUE_TEMPLATE/config.yml) | Disables blank issues; links to the planning rules |
 | [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) | PR body: Summary, Scope, Testing, Proof, Not covered, Docs |
 | [`.github/CODEOWNERS`](.github/CODEOWNERS) | Empty of owners; comments explain what it does and how to fill it in |
+| [`.gitignore`](.gitignore) | Keeps `.claude/settings.local.json` (per-machine Claude Code settings) out of git |
 | [`ADOPT.md`](ADOPT.md) | The checklist to follow after copying |
 
 ## Placeholders
@@ -42,18 +48,21 @@ PR is the change and the proof.**
 | `{{REPO}}` | GitHub `owner/name` | `acme/platform` |
 | `{{LINEAR_KEY_VAR}}` | environment variable holding a contributor's Linear API key for this workspace; one name per workspace | `LINEAR_API_KEY_ACME` |
 
-The default branch is written as `main`. CODEOWNERS owners are not a
+The default branch is written as `main`; [`ADOPT.md`](ADOPT.md) lists where to
+change it if yours differs. CODEOWNERS owners are not a
 placeholder; you add them yourself.
 
 ## How to adopt it
 
 **Starting a new repo.** Click **Use this template** on GitHub, or run
-`gh repo create <owner>/<name> --private --template cris-achiardi/linear-workflow-template`.
+`gh repo create OWNER/NAME --private --template cris-achiardi/linear-workflow-template`
+(replace `OWNER/NAME`).
 Then follow [`ADOPT.md`](ADOPT.md) and replace this README with your own.
 
 **Adding it to an existing repo.** Copy only these into it:
 `.linear/`, `.github/ISSUE_TEMPLATE/`, `.github/PULL_REQUEST_TEMPLATE.md`,
-`.github/CODEOWNERS` and `.mcp.json`. If the repo already has any of them,
-merge by hand rather than overwrite (the PR template, CODEOWNERS and
-`.mcp.json` especially: add the `linear-…` entry to its `mcpServers`). Then follow
+`.github/CODEOWNERS`, `.mcp.json` and `.gitignore`. If the repo already has
+any of them, merge by hand rather than overwrite (the PR template, CODEOWNERS,
+`.mcp.json` and `.gitignore` especially: add the `linear-…` entry to its
+`mcpServers`, and the `.claude/settings.local.json` line to its ignores). Then follow
 [`ADOPT.md`](ADOPT.md); do not copy it or this README into the repo.

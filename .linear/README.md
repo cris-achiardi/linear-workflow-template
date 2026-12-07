@@ -54,8 +54,10 @@ against ("we encourage projects to have a clear start and end",
 
 - **Use this repo's Linear server.** Call the `linear-{{WORKSPACE_SLUG}}` tools,
   not a global Linear connector, which may be logged into another workspace.
-  If the server is not connected, follow [`mcp.md`](mcp.md); never ask for or
-  print an API key.
+  If the server is not connected, point the human to the setup in
+  [`mcp.md`](mcp.md) and stop: those steps are theirs to run. Never ask for,
+  print, or run a command containing an API key. To diagnose, use only the
+  checks under Troubleshooting in `mcp.md`.
 - **Read, then write.** Check the issue, its project and milestone before
   starting. Do not create projects, milestones or initiatives on your own:
   propose them to the human you are working for.
@@ -67,11 +69,19 @@ against ("we encourage projects to have a clear start and end",
   issue (the "Build spec" form) that links back to `{{ISSUE_KEY}}-123`. The PR
   closes the GitHub issue, mentions `{{ISSUE_KEY}}-123` so Linear links them,
   and shows the proof the GitHub issue asked for.
-- **Keep status honest.** Move the issue when the PR opens and when it merges;
-  do not mark work Done that has not merged to `main`.
-- **No automation.** This is a manual contribution model. Adding webhooks,
-  bots or sync jobs between Linear and GitHub is a team decision; record it
-  wherever the team keeps its decisions before adding any.
+- **Not everything starts in Linear.** Bug reports and feature requests can
+  live only on GitHub: their PR closes the GitHub issue and writes
+  `Linear: none`. If one turns out to need planning, create the Linear issue
+  then and link both ways. Never invent a Linear key.
+- **Status moves with the PR.** Linear's GitHub integration moves a Linear
+  issue to *In Review* when a PR that mentions its key opens, and to *Done*
+  when it merges. Do not also move it by hand. If the integration is not
+  connected, move it by hand at those same two moments. Never mark work Done
+  that has not merged to `main`.
+- **No other automation.** Linear's GitHub integration is the only link
+  between Linear and GitHub in this model. Adding webhooks, bots or sync jobs
+  is a team decision; record it wherever the team keeps its decisions before
+  adding any.
 - **Permissions.** Some contributors may be workspace guests and cannot create
   labels, projects or initiatives (the API returns 403). Ask a workspace admin;
   do not work around it.

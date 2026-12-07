@@ -124,9 +124,9 @@ in the GitHub issue.
 When work is ready to build, create the GitHub issue in `{{REPO}}` with the
 **Build spec** form:
 
-1. **Link back first.** The first line links the Linear issue
-   (`Implements {{ISSUE_KEY}}-123: <url>`). Summarise the intent in one
-   sentence; do not restate the PRD.
+1. **Link back first.** The form's first field is the Linear issue:
+   `{{ISSUE_KEY}}-123: <url>`. The Intent field is one sentence; do not
+   restate the PRD.
 2. **Technical spec.** Start from the Linear issue's Agent notes: what changes
    where, interfaces, test plan, risks, and the decision each choice comes
    from.
@@ -135,6 +135,41 @@ When work is ready to build, create the GitHub issue in `{{REPO}}` with the
 4. **Link it from Linear** (Linear's GitHub integration or a link
    attachment).
 
+Agents creating the issue with `gh issue create` cannot fill in the form.
+Write a body with the same headings, in the form's order, and delete the
+optional ones that do not apply:
+
+```markdown
+### Linear issue
+{{ISSUE_KEY}}-123: https://linear.app/{{WORKSPACE_SLUG}}/issue/{{ISSUE_KEY}}-123
+
+### Intent
+One sentence.
+
+### Decision to match
+(optional)
+
+### Technical spec
+…
+
+### Accessibility facts
+(optional)
+
+### Proof the PR must show
+- [ ] Before / after
+- [ ] Every decided state
+- [ ] In context
+- [ ] Measured table
+- [ ] Accessibility
+- [ ] Test output
+
+### Not checkable here
+(optional)
+
+### Out of scope
+(optional)
+```
+
 If writing the GitHub issue shows the Linear issue was wrong (the need is
 different, or bigger than it looked), fix the Linear issue first. The PRD
 stays the source of truth for intent; the linked decision stays the source of
@@ -142,7 +177,10 @@ truth for the look or behaviour that was decided.
 
 ## Proof: planned in the GitHub issue, shown in the PR
 
-Optional per issue: delete the rows that never apply to this repo.
+Trim this table once, when adopting the template: delete the rows that never
+apply to this repo, and the matching options in the Build spec form and the PR
+template (see the template's `ADOPT.md`). Per issue, the GitHub issue ticks the
+rows that apply.
 
 Reviewers judge work by seeing it. Every PR shows evidence that it does what
 the GitHub issue asked, embedded in the PR body (not only attached to CI). The
@@ -161,7 +199,11 @@ Rules for the proof:
 
 - **Say what was not checked.** Anything the PR could not verify (a device, an
   environment, a tool it had no access to) is listed under *Not covered* in
-  the PR, and becomes its own follow-up GitHub issue.
+  the PR, and becomes its own follow-up GitHub issue: the Build spec form if
+  it belongs to the same Linear issue, otherwise the Bug report or Feature
+  request form.
+- **No secrets in proof.** Remove API keys, tokens and `Authorization`
+  headers from any output before pasting it.
 - **A known gap is written down, not hidden**: what was measured, who accepted
   it, and where it is recorded.
 - **Findings from automated checks** (tests, linters, accessibility reports)
