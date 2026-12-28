@@ -7,12 +7,14 @@ body:
   - type: markdown
     attributes:
       value: |
-        Use this for reproducible defects. For a new idea or improvement, use the feature request form instead.
+        **Do not report a security vulnerability here.** Report it [privately](https://github.com/{{REPO}}/security/advisories/new) instead, with no details in an issue. If you are not sure whether it is one, report it privately.
+
+        Use this form for reproducible defects. For a new idea or improvement, use the feature request form instead.
   - type: textarea
     id: problem
     attributes:
       label: Problem
-      description: What is broken or unsafe?
+      description: What is broken? Security vulnerabilities do not go here; see the private link above.
       placeholder: Describe the visible symptom, failing command, or incorrect behavior.
     validations:
       required: true
@@ -57,4 +59,6 @@ body:
     attributes:
       label: Scope check
       options:
+        - label: This is not a security vulnerability.
+          required: true
         - label: I checked for an existing open issue about this.

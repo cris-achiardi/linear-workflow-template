@@ -1,6 +1,7 @@
 Closes #
 Linear: {{ISSUE_KEY}}-
 <!-- Or "Linear: none" for GitHub-only work (bug reports, feature requests). Never invent a key. -->
+<!-- Public repo and an unfixed security problem? Do not open this PR; see "Security-sensitive work" in .linear/issues.md. -->
 
 ## Summary
 

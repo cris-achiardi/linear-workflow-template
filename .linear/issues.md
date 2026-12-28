@@ -93,33 +93,37 @@ in the GitHub issue.
 
 **Weak** (a GitHub issue wearing a Linear issue's clothes):
 
-> Add an `expires_at` column to `password_resets` and reject tokens older than
-> 30 minutes in `ResetController#update`.
+> Add a `comment_drafts` table and save to it from `CommentForm#onChange`,
+> debounced by 500 ms.
 
 **Better:**
 
-> **What it is:** Password reset links stop working after a short time.
+> **What it is:** A half-written comment is still there when you come back.
 >
-> **Why we need it:** Today a reset link works forever. If an old email is
-> found in a shared inbox or a leaked mailbox, anyone can use it to take over
-> the account.
+> **Why we need it:** Today a comment is lost if the page reloads or the
+> person leaves to check something. People who write long comments have to
+> start again.
 >
-> **What it must do:** A reset link works for 30 minutes. After that, opening
-> it shows "This link has expired" and a button to send a new one.
+> **What it must do:** Coming back to the page within 7 days shows the
+> unfinished comment with the label "Draft restored" and a button to discard
+> it.
 >
-> **Done when:** an expired link shows the message; a fresh link still works;
-> the reset email says how long the link lasts.
+> **Done when:** a reload keeps the text; discarding empties the box; posting
+> the comment removes the draft.
 >
-> **Decision:** (link to the security review thread)
+> **Decision:** (link to the comment box frame)
 >
 > +++ Agent notes
 >
-> Reset tokens have no expiry today. Check whether existing unexpired tokens
-> should be invalidated on deploy.
+> The comment box keeps its text only in memory today. Check whether drafts
+> should follow the person across devices or stay in one browser.
 >
 > +++
 
 ## From Linear issue to GitHub issue
+
+Security-sensitive work in a public repo does not follow these steps; see
+[Security-sensitive work](#security-sensitive-work).
 
 When work is ready to build, create the GitHub issue in `{{REPO}}` with the
 **Build spec** form:
@@ -175,6 +179,28 @@ different, or bigger than it looked), fix the Linear issue first. The PRD
 stays the source of truth for intent; the linked decision stays the source of
 truth for the look or behaviour that was decided.
 
+## Security-sensitive work
+
+A Linear issue is seen by the workspace. An issue or PR in a public repo is
+seen by everyone, including whoever would use the weakness before it is fixed.
+So if this repo is public and the work fixes a security problem:
+
+- **Nothing about it goes on public GitHub until the fix ships.** That covers
+  issues, PRs, branches, commit messages, comments and follow-up issues, and
+  the content of the Linear issue: its title, description and Agent notes.
+- **Write the technical spec and the proof plan in a private place:** a draft
+  [security advisory](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/fix-reported-vulnerabilities/create-repository-advisory)
+  in this repo, or the Linear issue itself.
+- **Build and review the fix in private too**, for example in the advisory's
+  [temporary private fork](https://docs.github.com/en/code-security/tutorials/fix-reported-vulnerabilities/collaborate-in-a-fork).
+- **After the fix ships**, publish the advisory, and then link it from Linear.
+- **Agents: if you are not sure** whether the repo is public or the work is
+  security-sensitive, ask the human before creating anything on GitHub.
+
+In a private repo the normal steps apply. If it may become public later, keep
+unfixed security problems out of its issues and PRs as well: they become
+public with it.
+
 ## Proof: planned in the GitHub issue, shown in the PR
 
 Trim this table once, when adopting the template: delete the rows that never
@@ -211,13 +237,14 @@ Rules for the proof:
 
 ## Example flow
 
-1. A designer and an engineer decide how an expired reset link should look and
-   what it says. The decision is recorded in a design file.
-2. Linear issue `{{ISSUE_KEY}}-140` (example number): *"Password reset links
-   stop working after 30 minutes"*. It says what a person sees, why (old links
-   are an account-takeover risk), and links the decision. Agent notes: tokens
-   have no expiry today.
-3. GitHub issue `#116`: the expiry check, the new message screen, the email
-   copy change, and the proof plan: every state (fresh link, expired link),
-   before / after of the email, test output for the expiry rule.
+1. A designer and an engineer decide how a restored comment draft should look
+   and what its label says. The decision is recorded in a design file.
+2. Linear issue `{{ISSUE_KEY}}-140` (example number): *"A half-written
+   comment is still there when you come back"*. It says what a person sees,
+   why (long comments are lost on reload), and links the decision. Agent
+   notes: the text is kept only in memory today.
+3. GitHub issue `#116`: where drafts are stored, the restored state, the
+   discard button, and the proof plan: every state (no draft, draft restored,
+   draft discarded), before / after of a reload, test output for the 7-day
+   rule.
 4. PR: the code, that proof, `Closes #116`, mentions `{{ISSUE_KEY}}-140`.
