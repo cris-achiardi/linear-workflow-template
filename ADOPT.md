@@ -20,6 +20,17 @@ Run this in the repo you copied the template into, not in the template repo.
       `.github/ISSUE_TEMPLATE/build-from-linear.yml`,
       `.github/ISSUE_TEMPLATE/config.yml`, `.linear/README.md` and
       `.linear/issues.md`.
+- [ ] Set up a private channel for security reports, and check it works.
+  - **Public repo:** turn on private vulnerability reporting (**Settings →
+    Advanced Security → Private vulnerability reporting**). The bug form and
+    the **New issue** page already link to it. If you cannot turn it on, add
+    a `SECURITY.md` with a private contact, and replace the
+    `/security/advisories/new` links in `bug_report.yml` and `config.yml`
+    with a link to that file.
+  - **Private repo:** private vulnerability reporting is only for public
+    repos, so those links do not work. Replace them with your team's private
+    contact. If the repo becomes public later, do the public step first, and
+    check that no open issue or PR describes an unfixed security problem.
 - [ ] Edit the `Area` dropdown options in `bug_report.yml` and
       `feature_request.yml` to match your project.
 - [ ] Fill in `.github/CODEOWNERS`, or leave it with no owner lines on purpose.
@@ -54,6 +65,8 @@ Run this in the repo you copied the template into, not in the template repo.
       not through an agent, set up the Linear MCP server on your machine and
       check `/mcp` shows it connected ([`.linear/mcp.md`](.linear/mcp.md)).
       Tell each contributor to do the same.
-- [ ] Open **New issue** on GitHub and check all three forms and the planning
-      link appear.
+- [ ] Open **New issue** on GitHub and check all three forms, the planning
+      link and the security link appear. Open the security link in a session
+      that is not a maintainer's: it should show a private report form (or
+      your own contact), not a 404.
 - [ ] New repo only: delete this file and replace `README.md` with your own.

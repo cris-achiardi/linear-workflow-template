@@ -6,6 +6,7 @@ body:
       value: |
         The Linear issue says **what** and **why** for the whole team. This issue says **how**, and which proof the PR must show.
         Rules: [`.linear/issues.md`](https://github.com/{{REPO}}/blob/main/.linear/issues.md).
+        If this repo is public and the work fixes a security problem, stop: do not open this issue. See "Security-sensitive work" in those rules.
   - type: input
     id: linear
     attributes:

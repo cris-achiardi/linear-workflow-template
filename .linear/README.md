@@ -69,6 +69,9 @@ against ("we encourage projects to have a clear start and end",
   issue (the "Build spec" form) that links back to `{{ISSUE_KEY}}-123`. The PR
   closes the GitHub issue, mentions `{{ISSUE_KEY}}-123` so Linear links them,
   and shows the proof the GitHub issue asked for.
+- **Security-sensitive work stays private until the fix ships.** In a public
+  repo, do not create the GitHub issue or a public PR for it. Follow
+  [Security-sensitive work](issues.md#security-sensitive-work).
 - **Not everything starts in Linear.** Bug reports and feature requests can
   live only on GitHub: their PR closes the GitHub issue and writes
   `Linear: none`. If one turns out to need planning, create the Linear issue

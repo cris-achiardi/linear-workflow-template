@@ -28,9 +28,9 @@ PR is the change and the proof.**
 | [`.linear/mcp.md`](.linear/mcp.md) | Setting up the Linear MCP server so agents in this repo always reach this workspace |
 | [`.mcp.json`](.mcp.json) | The project-scoped Linear MCP server; reads the API key from an environment variable |
 | [`.github/ISSUE_TEMPLATE/build-from-linear.yml`](.github/ISSUE_TEMPLATE/build-from-linear.yml) | **Build spec** form: the GitHub issue created from a Linear issue |
-| [`.github/ISSUE_TEMPLATE/bug_report.yml`](.github/ISSUE_TEMPLATE/bug_report.yml) | Bug report form |
+| [`.github/ISSUE_TEMPLATE/bug_report.yml`](.github/ISSUE_TEMPLATE/bug_report.yml) | Bug report form; sends security reports to a private channel |
 | [`.github/ISSUE_TEMPLATE/feature_request.yml`](.github/ISSUE_TEMPLATE/feature_request.yml) | Feature request form |
-| [`.github/ISSUE_TEMPLATE/config.yml`](.github/ISSUE_TEMPLATE/config.yml) | Disables blank issues; links to the planning rules |
+| [`.github/ISSUE_TEMPLATE/config.yml`](.github/ISSUE_TEMPLATE/config.yml) | Disables blank issues; links to private security reporting and the planning rules |
 | [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) | PR body: Summary, Scope, Testing, Proof, Not covered, Docs |
 | [`.github/CODEOWNERS`](.github/CODEOWNERS) | Empty of owners; comments explain what it does and how to fill it in |
 | [`.gitignore`](.gitignore) | Keeps `.claude/settings.local.json` (per-machine Claude Code settings) out of git |
